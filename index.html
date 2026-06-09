@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parchís v1.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1 class="game-title">Parchís <span class="version">v1.0</span></h1>
+</header>
+
+<main>
+  <div id="board-wrap">
+    <div id="board"></div>
+  </div>
+
+  <aside id="panel">
+    <div id="turn-indicator">
+      <span id="turn-chip"></span>
+      <span id="turn-name"></span>
+    </div>
+
+    <div id="dice-area">
+      <div id="die">?</div>
+      <button id="roll-btn">Tirar dado</button>
+    </div>
+
+    <div id="message"></div>
+
+    <h3>Historial</h3>
+    <ul id="log"></ul>
+
+    <button id="new-game-btn" class="secondary">Nueva partida</button>
+  </aside>
+</main>
+
+<!-- Pantalla de configuración -->
+<div id="setup" class="overlay">
+  <div class="dialog">
+    <h2 class="game-title game-title--dialog">Parchís <span class="version">v1.0</span></h2>
+    <p>Elige quién juega con cada color:</p>
+
+    <div class="player-row">
+      <span class="chip chip-yellow"></span>
+      <label>Amarillo</label>
+      <select data-color="yellow">
+        <option value="human" selected>Humano</option>
+        <option value="cpu">CPU</option>
+        <option value="off">No juega</option>
+      </select>
+    </div>
+    <div class="player-row">
+      <span class="chip chip-green"></span>
+      <label>Verde</label>
+      <select data-color="green">
+        <option value="human">Humano</option>
+        <option value="cpu" selected>CPU</option>
+        <option value="off">No juega</option>
+      </select>
+    </div>
+    <div class="player-row">
+      <span class="chip chip-red"></span>
+      <label>Rojo</label>
+      <select data-color="red">
+        <option value="human">Humano</option>
+        <option value="cpu" selected>CPU</option>
+        <option value="off">No juega</option>
+      </select>
+    </div>
+    <div class="player-row">
+      <span class="chip chip-blue"></span>
+      <label>Azul</label>
+      <select data-color="blue">
+        <option value="human">Humano</option>
+        <option value="cpu" selected>CPU</option>
+        <option value="off">No juega</option>
+      </select>
+    </div>
+
+    <p id="setup-error" class="error hidden">Hacen falta al menos 2 jugadores.</p>
+    <button id="start-btn">Empezar partida</button>
+  </div>
+</div>
+
+<!-- Pantalla de victoria -->
+<div id="winner" class="overlay hidden">
+  <div class="dialog">
+    <h2 id="winner-text"></h2>
+    <button id="again-btn">Jugar otra vez</button>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
